@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Dia da Mulher 🌷</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg1:#2a0f1f;
+      --bg2:#5c1f40;
+      --bg3:#8e3760;
+      --branco:#ffffff;
+      --glass:rgba(255,255,255,.12);
+      --glass-border:rgba(255,255,255,.18);
+      --shadow:0 20px 45px rgba(0,0,0,.28);
+    }
+
+    body{
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+      min-height:100vh;
+      color:var(--branco);
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,.08), transparent 30%),
+        radial-gradient(circle at 20% 20%, rgba(255,182,193,.18), transparent 20%),
+        radial-gradient(circle at 80% 0%, rgba(255,220,230,.10), transparent 25%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+    }
+
+    section{
+      display:none;
+      min-height:100vh;
+      padding:30px 18px;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+
+    .active{
+      display:flex;
+      animation:fadeIn .7s ease;
+    }
+
+    @keyframes fadeIn{
+      from{ opacity:0; transform:translateY(10px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    h1{
+      font-size:clamp(2rem, 5vw, 3.5rem);
+      line-height:1.12;
+      margin-bottom:14px;
+      text-shadow:0 6px 22px rgba(0,0,0,.22);
+    }
+
+    h2{
+      font-size:clamp(1.2rem, 3vw, 2rem);
+      margin-bottom:10px;
+    }
+
+    p{
+      max-width:780px;
+      line-height:1.75;
+      font-size:1.06rem;
+      opacity:.97;
+    }
+
+    .hero-badge{
+      display:inline-block;
+      padding:9px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.20);
+      margin-bottom:18px;
+      font-size:.95rem;
+      letter-spacing:.3px;
+      box-shadow:0 8px 20px rgba(0,0,0,.16);
+    }
+
+    .glass{
+      width:min(980px, 95vw);
+      margin:0 auto;
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      border-radius:30px;
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      padding:28px 20px;
+    }
+
+    .subtitle{
+      max-width:760px;
+      margin:4px auto 0;
+      opacity:.94;
+    }
+
+    button{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      margin-top:20px;
+      padding:15px 30px;
+      border-radius:999px;
+      font-size:1rem;
+      font-weight:700;
+      color:#8c2452;
+      background:linear-gradient(135deg, #ffd3e1, #fff3f8);
+      box-shadow:0 14px 30px rgba(0,0,0,.22);
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    button:hover{
+      transform:translateY(-2px) scale(1.02);
+      box-shadow:0 18px 34px rgba(0,0,0,.28);
+    }
+
+    button:active{
+      transform:scale(.98);
+    }
+
+    button:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      transform:none;
+      box-shadow:0 8px 18px rgba(0,0,0,.18);
+    }
+
+    .btnRow{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .viewer-card{
+      width:min(980px, 95vw);
+      margin:0 auto;
+      background:rgba(255,255,255,.11);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      padding:20px;
+    }
+
+    .foto-wrap{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:20px;
+      position:relative;
+      overflow:hidden;
+      border-radius:28px;
+    }
+
+    .foto-wrap img{
+      width:100%;
+      max-width:460px;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      border-radius:24px;
+      border:4px solid rgba(255,255,255,.18);
+      box-shadow:
+        0 0 0 10px rgba(255,255,255,.05),
+        0 18px 40px rgba(0,0,0,.28);
+      transition:opacity .45s ease, transform .45s ease, filter .45s ease;
+    }
+
+    .foto-wrap img.swap{
+      opacity:0;
+      transform:scale(1.03);
+      filter:blur(2px);
+    }
+
+    .mensagem-box{
+      max-width:760px;
+      margin:0 auto;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:24px;
+      padding:20px 18px;
+      min-height:156px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      box-shadow:0 10px 24px rgba(0,0,0,.16);
+    }
+
+    .mensagem-titulo{
+      font-size:1.18rem;
+      font-weight:700;
+      color:#ffe7f0;
+      margin-bottom:10px;
+    }
+
+    .mensagem-texto{
+      font-size:1.05rem;
+      line-height:1.75;
+    }
+
+    .contador{
+      margin-top:14px;
+      font-size:.98rem;
+      opacity:.88;
+    }
+
+    .progress-wrap{
+      width:min(460px, 85%);
+      height:10px;
+      margin:18px auto 0;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .progress-bar{
+      width:0%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg, #ffd5e6, #fff7fa);
+      transition:width .45s ease;
+    }
+
+    .aviso-auto{
+      margin-top:14px;
+      font-size:.96rem;
+      opacity:.9;
+    }
+
+    .final-message{
+      max-width:760px;
+      margin:10px auto 0 auto;
+      white-space:pre-line;
+      line-height:1.9;
+      font-size:1.08rem;
+    }
+
+    .spotify-box{
+      width:min(720px, 96%);
+      margin:26px auto 20px auto;
+      padding:16px;
+      border-radius:24px;
+      background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.08));
+      border:1px solid rgba(255,255,255,.20);
+      box-shadow:0 16px 36px rgba(0,0,0,.22);
+      display:flex;
+      align-items:center;
+      gap:16px;
+      text-align:left;
+    }
+
+    .spotify-cover{
+      width:88px;
+      height:88px;
+      border-radius:18px;
+      object-fit:cover;
+      flex-shrink:0;
+      box-shadow:0 10px 24px rgba(0,0,0,.25);
+    }
+
+    .spotify-info{
+      flex:1;
+      min-width:0;
+    }
+
+    .spotify-label{
+      font-size:.82rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      opacity:.75;
+      margin-bottom:6px;
+    }
+
+    .spotify-title{
+      font-size:1.15rem;
+      font-weight:800;
+      line-height:1.3;
+      color:#fff;
+      margin-bottom:4px;
+    }
+
+    .spotify-artist{
+      font-size:.98rem;
+      opacity:.88;
+      margin-bottom:12px;
+    }
+
+    .spotify-progress{
+      width:100%;
+      height:5px;
+      border-radius:999px;
+      background:rgba(255,255,255,.18);
+      overflow:hidden;
+    }
+
+    .spotify-progress span{
+      display:block;
+      width:0%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,#fff,#ffd8e6);
+      transition:width .25s linear;
+    }
+
+    .spotify-times{
+      margin-top:8px;
+      display:flex;
+      justify-content:space-between;
+      font-size:.82rem;
+      opacity:.72;
+    }
+
+    .spotify-control{
+      margin-top:0;
+      width:60px;
+      height:60px;
+      min-width:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.3rem;
+      font-weight:800;
+      color:#7f1f49;
+      background:linear-gradient(135deg, #ffd3e1, #fff3f8);
+      box-shadow:0 10px 24px rgba(0,0,0,.22);
+      padding:0;
+      flex-shrink:0;
+    }
+
+    .spotify-control:hover{
+      transform:scale(1.05);
+    }
+
+    .final-slider{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-top:10px;
+    }
+
+    .final-photo-card{
+      width:min(760px, 100%);
+      margin:0 auto;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:26px;
+      padding:16px;
+      box-shadow:0 16px 34px rgba(0,0,0,.20);
+    }
+
+    .final-photo-card img{
+      width:100%;
+      max-width:480px;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      border-radius:22px;
+      border:4px solid rgba(255,255,255,.16);
+      box-shadow:
+        0 0 0 10px rgba(255,255,255,.05),
+        0 18px 40px rgba(0,0,0,.28);
+      margin:0 auto 16px;
+      display:block;
+      transition:opacity .6s ease, transform .6s ease, filter .6s ease;
+    }
+
+    .final-photo-card img.swap{
+      opacity:0;
+      transform:scale(1.03);
+      filter:blur(2px);
+    }
+
+    .final-caption{
+      max-width:620px;
+      margin:0 auto;
+      font-size:1.02rem;
+      line-height:1.75;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;
+      padding:16px 14px;
+    }
+
+    .destaque-final{
+      width:min(760px, 100%);
+      margin:28px auto 0 auto;
+      padding:24px 18px;
+      border-radius:26px;
+      background:linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.08));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 16px 36px rgba(0,0,0,.22);
+    }
+
+    .assinatura{
+      margin-top:16px;
+      font-size:1.08rem;
+      font-weight:700;
+      color:#ffe3ed;
+    }
+
+    .flor, .brilho, .petala-final{
+      position:fixed;
+      pointer-events:none;
+      z-index:1;
+      opacity:0;
+    }
+
+    .flor{
+      top:-30px;
+      animation:cair linear forwards;
+      filter:drop-shadow(0 6px 10px rgba(0,0,0,.2));
+    }
+
+    .brilho{
+      bottom:-25px;
+      animation:subir linear forwards;
+      filter:drop-shadow(0 4px 8px rgba(255,255,255,.12));
+    }
+
+    .petala-final{
+      top:-20px;
+      animation:cairFinal linear forwards;
+      filter:drop-shadow(0 8px 12px rgba(0,0,0,.25));
+    }
+
+    @keyframes cair{
+      0%{
+        transform:translateY(-20px) translateX(0) rotate(0deg);
+        opacity:0;
+      }
+      10%{ opacity:var(--op); }
+      100%{
+        transform:translateY(110vh) translateX(var(--drift)) rotate(var(--rot));
+        opacity:0;
+      }
+    }
+
+    @keyframes subir{
+      0%{
+        transform:translateY(0) scale(.7);
+        opacity:0;
+      }
+      14%{ opacity:var(--op); }
+      100%{
+        transform:translateY(-110vh) translateX(var(--drift)) scale(1.3);
+        opacity:0;
+      }
+    }
+
+    @keyframes cairFinal{
+      0%{
+        transform:translateY(-20px) translateX(0) rotate(0deg) scale(.9);
+        opacity:0;
+      }
+      10%{ opacity:var(--op); }
+      100%{
+        transform:translateY(110vh) translateX(var(--drift)) rotate(var(--rot)) scale(1.15);
+        opacity:0;
+      }
+    }
+
+    .pulse{
+      animation:pulse 2.2s infinite;
+    }
+
+    @keyframes pulse{
+      0%,100%{ transform:scale(1); }
+      50%{ transform:scale(1.03); }
+    }
+
+    @media (max-width:780px){
+      .mensagem-box{
+        min-height:180px;
+      }
+
+      .spotify-box{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .spotify-info{
+        width:100%;
+      }
+
+      .spotify-control{
+        width:58px;
+        height:58px;
+        min-width:58px;
+      }
+
+      .final-photo-card img{
+        max-width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="musica" src="musica.mp3" preload="auto" loop></audio>
+
+  <section id="inicio" class="active">
+    <div class="glass">
+      <div class="hero-badge">🌷 Especial • Dia da Mulher</div>
+      <h1>Feliz Dia da Mulher 💖</h1>
+      <p class="subtitle">
+        Hoje é um dia para celebrar a mulher incrível que você é: forte, bonita, delicada e cheia de luz.
+      </p>
+      <div class="btnRow">
+        <button onclick="trocar('intro')">Começar ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="glass">
+      <h1>Isso foi feito com carinho 💐</h1>
+      <p class="subtitle">
+        Eu quis preparar algo especial para você, como uma forma de lembrar o quanto a sua presença é bonita, marcante e importante.
+      </p>
+      <p class="subtitle" style="margin-top:12px;">
+        Tem algo em você que vai muito além da beleza: a sua presença, a sua força, a sua personalidade e essa luz linda que você tem.
+      <div class="btnRow">
+        <button onclick="iniciarApresentacao()">Ver homenagem 💖</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeriaManual">
+    <div class="viewer-card">
+      <h1 id="slideTitulo">Sua essência é linda 💕</h1>
+
+      <div class="foto-wrap">
+        <img id="slideImg" src="foto1.jpg" alt="Foto especial">
+      </div>
+
+      <div class="mensagem-box">
+        <div class="mensagem-titulo" id="msgTitulo">Mensagem 1</div>
+        <div class="mensagem-texto" id="msgTexto"></div>
+      </div>
+
+      <div class="contador" id="contador">Foto 1 de 11</div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="aviso-auto">
+        Você pode passar no seu tempo 💗
+      </div>
+
+      <div class="btnRow">
+        <button onclick="fotoAnterior()">Voltar</button>
+        <button onclick="proximaFoto()">Próxima</button>
+      </div>
+
+      <div class="btnRow">
+        <button id="btnIrFinal" onclick="trocar('preFinal')" disabled>Continuar para a parte final 🎶</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="preFinal">
+    <div class="glass pulse">
+      <div class="hero-badge">💖 Última parte</div>
+      <h1>Agora vem o final mais especial…</h1>
+      <p class="subtitle">
+        Quando você clicar abaixo, a música vai começar e as fotos vão continuar aparecendo junto com esse momento. 🌸
+      </p>
+      <div class="btnRow">
+        <button onclick="abrirFinal()">Continuar para o final 🎶</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="final">
+    <div class="glass">
+      <div class="hero-badge">🌹 Feliz Dia da Mulher 🌹</div>
+      <h1>Parabéns pelo seu dia 💖</h1>
+
+      <div class="final-message">
+Hoje é o seu dia, mas a verdade é que você merece ser celebrada muito além de uma data.
+
+Pela mulher que você é.
+Pela força que carrega.
+Pela delicadeza que existe no seu jeito.
+Pela luz que você transmite.
+Pela presença bonita que deixa por onde passa.
+
+Que você nunca esqueça o seu valor.
+Nunca diminua a sua força.
+Nunca duvide da sua beleza.
+E nunca deixe de enxergar o quanto você é especial.
+
+Você merece carinho, respeito, admiração e tudo de mais bonito que a vida puder te oferecer.
+
+Feliz Dia da Mulher. 🌷
+      </div>
+
+      <div class="spotify-box">
+        <img src="capa.jpg" alt="Capa da música" class="spotify-cover">
+
+        <div class="spotify-info">
+          <div class="spotify-label">Tocando agora</div>
+          <div class="spotify-title">Vagabundo e a Dama</div>
+          <div class="spotify-artist">Oriente</div>
+          <div class="spotify-progress"><span id="spotifyFill"></span></div>
+          <div class="spotify-times">
+            <span id="tempoAtual">0:00</span>
+            <span id="tempoTotal">--:--</span>
+          </div>
+        </div>
+
+        <button id="btnPlayPause" class="spotify-control" onclick="toggleMusica()">❚❚</button>
+      </div>
+
+      <div class="final-slider">
+        <div class="final-photo-card">
+          <img id="finalImg" src="foto1.jpg" alt="Foto final">
+          <div class="final-caption" id="finalCaption"></div>
+        </div>
+      </div>
+
+      <div class="destaque-final">
+        <h2>Uma mulher especial merece ser lembrada assim 💐</h2>
+        <p>
+          Que esse dia te faça sentir o quanto você é admirável, forte, linda e importante.
+          E que nunca faltem motivos para você sorrir e reconhecer a mulher incrível que existe em você.
+        </p>
+        <div class="assinatura">Com carinho 💖</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const musica = document.getElementById("musica");
+    const slideImg = document.getElementById("slideImg");
+    const slideTitulo = document.getElementById("slideTitulo");
+    const msgTitulo = document.getElementById("msgTitulo");
+    const msgTexto = document.getElementById("msgTexto");
+    const contador = document.getElementById("contador");
+    const progressBar = document.getElementById("progressBar");
+    const btnIrFinal = document.getElementById("btnIrFinal");
+
+    const finalImg = document.getElementById("finalImg");
+    const finalCaption = document.getElementById("finalCaption");
+    const spotifyFill = document.getElementById("spotifyFill");
+    const tempoAtual = document.getElementById("tempoAtual");
+    const tempoTotal = document.getElementById("tempoTotal");
+    const btnPlayPause = document.getElementById("btnPlayPause");
+
+    let slideIndex = 0;
+    let finalAutoIndex = 0;
+    let finalTimer = null;
+
+    const fotos = [
+      {
+        arquivo:"foto1.jpg",
+        titulo:"Sua essência é linda 💕",
+        frase:"Você não precisa se esforçar para ser admirada. O seu jeito, a sua presença e a sua essência já têm uma beleza própria que chama atenção naturalmente."
+      },
+      {
+        arquivo:"foto2.jpg",
+        titulo:"Sua força aparece nos detalhes 🌷",
+        frase:"Tem uma força em você que talvez nem sempre seja percebida de imediato, mas ela aparece no seu jeito de continuar, de enfrentar as coisas e de seguir em frente."
+      },
+      {
+        arquivo:"foto3.jpg",
+        titulo:"Você tem presença ✨",
+        frase:"Tem gente que só passa pelos lugares. Você não. Você deixa marca, deixa lembrança e deixa uma sensação boa em quem tem a sorte de te conhecer."
+      },
+      {
+        arquivo:"foto4.jpg",
+        titulo:"Você merece ser valorizada 💖",
+        frase:"Hoje é um dia para te lembrar de algo importante: você merece reconhecimento, carinho e admiração não só hoje, mas sempre."
+      },
+      {
+        arquivo:"foto5.jpg",
+        titulo:"Sua beleza vai muito além 🌸",
+        frase:"A sua beleza não está só no que os olhos veem, mas também na forma como você fala, sorri, sente e transmite quem você é."
+      },
+      {
+        arquivo:"foto6.jpg",
+        titulo:"Seu jeito é raro 💐",
+        frase:"Existe algo no seu jeito que é difícil explicar, mas fácil de perceber: uma mistura bonita de delicadeza, personalidade e verdade."
+      },
+      {
+        arquivo:"foto7.jpg",
+        titulo:"Você ilumina 🌟",
+        frase:"Tem pessoas que trazem luz sem nem perceber. E você tem isso. A sua presença consegue deixar tudo um pouco mais bonito, mais leve e mais especial."
+      },
+      {
+        arquivo:"foto8.jpg",
+        titulo:"Nunca duvide de si mesma 🌹",
+        frase:"Mesmo nos dias em que você estiver mais insegura, lembra de uma coisa: você continua sendo essa mulher forte, linda e cheia de valor."
+      },
+      {
+        arquivo:"foto9.jpg",
+        titulo:"Sua delicadeza também é força 🩷",
+        frase:"Ser delicada não te faz menos forte. Pelo contrário. Mostra que você consegue carregar intensidade, sensibilidade e coragem ao mesmo tempo."
+      },
+      {
+        arquivo:"foto10.jpg",
+        titulo:"Você merece coisas bonitas 🎀",
+        frase:"Você merece viver coisas leves, sinceras e bonitas. Merece paz, respeito, carinho verdadeiro e pessoas que saibam reconhecer o seu valor."
+      },
+      {
+        arquivo:"foto11.jpg",
+        titulo:"Feliz Dia da Mulher 💖",
+        frase:"Hoje é um lembrete de tudo aquilo que você representa: beleza, força, sensibilidade, presença e uma luz que merece ser celebrada."
+      }
+    ];
+
+    function trocar(sec){
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(sec).classList.add("active");
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+
+    function iniciarApresentacao(){
+      slideIndex = 0;
+      trocar("galeriaManual");
+      atualizarSlide(true);
+      atualizarLiberacaoFinal();
+    }
+
+    function atualizarSlide(primeira = false){
+      const item = fotos[slideIndex];
+
+      if(!primeira){
+        slideImg.classList.add("swap");
+      }
+
+      setTimeout(() => {
+        slideImg.src = item.arquivo;
+        slideTitulo.innerText = item.titulo;
+        msgTitulo.innerText = `Mensagem ${slideIndex + 1}`;
+        msgTexto.innerText = item.frase;
+        contador.innerText = `Foto ${slideIndex + 1} de ${fotos.length}`;
+        progressBar.style.width = `${((slideIndex + 1) / fotos.length) * 100}%`;
+        slideImg.classList.remove("swap");
+      }, primeira ? 0 : 180);
+    }
+
+    function atualizarLiberacaoFinal(){
+      btnIrFinal.disabled = slideIndex !== fotos.length - 1;
+    }
+
+    function proximaFoto(){
+      if(slideIndex < fotos.length - 1){
+        slideIndex++;
+        atualizarSlide();
+        atualizarLiberacaoFinal();
+      }
+    }
+
+    function fotoAnterior(){
+      if(slideIndex > 0){
+        slideIndex--;
+        atualizarSlide();
+        atualizarLiberacaoFinal();
+      }
+    }
+
+    function abrirFinal(){
+      musica.play().catch(() => {});
+      trocar("final");
+      iniciarEfeitoFinal();
+      iniciarSliderFinal();
+      atualizarTempoMusica();
+      btnPlayPause.innerText = "❚❚";
+    }
+
+    function iniciarSliderFinal(){
+      clearInterval(finalTimer);
+      finalAutoIndex = 0;
+      atualizarFinalSlide(true);
+
+      finalTimer = setInterval(() => {
+        finalAutoIndex++;
+        if(finalAutoIndex >= fotos.length){
+          finalAutoIndex = 0;
+        }
+        atualizarFinalSlide();
+      }, 4200);
+    }
+
+    function atualizarFinalSlide(primeira = false){
+      const item = fotos[finalAutoIndex];
+
+      if(!primeira){
+        finalImg.classList.add("swap");
+      }
+
+      setTimeout(() => {
+        finalImg.src = item.arquivo;
+        finalCaption.innerText = item.frase;
+        finalImg.classList.remove("swap");
+      }, primeira ? 0 : 220);
+    }
+
+    function toggleMusica(){
+      if(musica.paused){
+        musica.play().catch(() => {});
+        btnPlayPause.innerText = "❚❚";
+      }else{
+        musica.pause();
+        btnPlayPause.innerText = "▶";
+      }
+    }
+
+    function formatarTempo(segundos){
+      if(!isFinite(segundos)) return "--:--";
+      const min = Math.floor(segundos / 60);
+      const sec = Math.floor(segundos % 60);
+      return `${min}:${String(sec).padStart(2, "0")}`;
+    }
+
+    function atualizarTempoMusica(){
+      tempoTotal.innerText = formatarTempo(musica.duration);
+    }
+
+    musica.addEventListener("loadedmetadata", atualizarTempoMusica);
+
+    musica.addEventListener("timeupdate", () => {
+      const atual = musica.currentTime || 0;
+      const total = musica.duration || 0;
+      tempoAtual.innerText = formatarTempo(atual);
+      tempoTotal.innerText = formatarTempo(total);
+
+      const pct = total > 0 ? (atual / total) * 100 : 0;
+      spotifyFill.style.width = pct + "%";
+    });
+
+    musica.addEventListener("play", () => {
+      if(btnPlayPause) btnPlayPause.innerText = "❚❚";
+    });
+
+    musica.addEventListener("pause", () => {
+      if(btnPlayPause) btnPlayPause.innerText = "▶";
+    });
+
+    function criarFlor(){
+      const el = document.createElement("div");
+      el.className = "flor";
+      const itens = ["🌸","🌷","🌹","💖"];
+      el.textContent = itens[Math.floor(Math.random() * itens.length)];
+      el.style.left = (Math.random() * 100) + "vw";
+      el.style.fontSize = (Math.random() * 14 + 14) + "px";
+      el.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+      el.style.setProperty("--rot", (Math.random() * 260 - 130) + "deg");
+      el.style.setProperty("--op", (Math.random() * .26 + .14).toFixed(2));
+      el.style.animationDuration = (Math.random() * 5 + 8) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 14000);
+    }
+
+    function criarBrilho(){
+      const el = document.createElement("div");
+      el.className = "brilho";
+      const itens = ["✨","💫","⋆","✦"];
+      el.textContent = itens[Math.floor(Math.random() * itens.length)];
+      el.style.left = (Math.random() * 100) + "vw";
+      el.style.fontSize = (Math.random() * 10 + 10) + "px";
+      el.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      el.style.setProperty("--op", (Math.random() * .20 + .08).toFixed(2));
+      el.style.animationDuration = (Math.random() * 4 + 5) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 10000);
+    }
+
+    function criarPetalaFinal(){
+      const el = document.createElement("div");
+      el.className = "petala-final";
+      const itens = ["🌸","💖","🌷","✨","🌹"];
+      el.textContent = itens[Math.floor(Math.random() * itens.length)];
+      el.style.left = (Math.random() * 100) + "vw";
+      el.style.fontSize = (Math.random() * 18 + 16) + "px";
+      el.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+      el.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg");
+      el.style.setProperty("--op", (Math.random() * .30 + .18).toFixed(2));
+      el.style.animationDuration = (Math.random() * 4 + 6) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 12000);
+    }
+
+    function iniciarEfeitoFinal(){
+      for(let i = 0; i < 18; i++){
+        setTimeout(() => criarPetalaFinal(), i * 120);
+      }
+    }
+
+    setInterval(() => {
+      for(let i = 0; i < 3; i++) criarFlor();
+    }, 1000);
+
+    setInterval(() => {
+      for(let i = 0; i < 2; i++) criarBrilho();
+    }, 1100);
+  </script>
+</body>
+</html>
